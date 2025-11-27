@@ -34,6 +34,7 @@ def customer_menu():
         else:
             print("Invalid input! Please enter 1 or 2.")
 
+# function to display administrator menu 
 def administrator_menu():
     print("ADMINISTRATOR MENU ")
     print("1. View ticket prices")
