@@ -9,12 +9,12 @@ Preconditions:
 - User has not yet chosen user type
 
 Trigger:
--User selects one of the options:
--"Customer"
--"Administrator"
--"Exit"
+- User selects one of the options:
+- "Customer"
+- "Administrator"
+- "Exit"
 
 Main Flow
 Postconditions:
--Customer is shown Customer Menu
--Administrator is shown admin menu options
+- Customer is shown Customer Menu
+- Administrator is shown admin menu options
