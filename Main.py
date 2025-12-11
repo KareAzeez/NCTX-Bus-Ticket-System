@@ -1,3 +1,35 @@
+import csv 
+from TicketClass import TicketCategory, Topup
+# Loads the data from csv file 
+def load_csv():
+    filename = "mobileproducts.csv"
+    ticketCategory_dict = {} # dictionary to hold ticket categories 
+
+# opens CSV file 
+    with open(filename, mode="r") as csvfile:
+        reader = csv.DictReader(csvfile)
+        for row in reader:
+            category_id= row['category_id']
+            category_title= row['category_title']
+            category_description= row['category_description']
+
+            if category_id not in ticketCategory_dict:
+                ticketCategory_dict[category_id] = TicketCategory(category_id, category_title, category_description)
+            # creates topup object 
+            topup_object = Topup(
+                row['category_id'],
+                row['topup_title'],
+                row['topup_description'],
+                row['topup_price_in_pence'],
+                row['topup_passenger_class_name']
+            )
+            # Add topup to the category 
+            ticketCategory_dict[category_id].addTopup(topup_object)
+
+    return ticketCategory_dict
+# Loads categories + topup file 
+categories = load_csv()
+
 # Function to display welcome message 
 def welcome_screen():
     print("Welcome to NCTX Bus Ticket System")
@@ -27,12 +59,62 @@ def customer_menu():
     while True:
         customer = input("Enter your choice:")
         if customer == "1":
-            print("You've selected: Ticket Categories")
+            show_ticketcategories()
+            #print("You've selected: Ticket Categories")
         elif customer == "2":
             print("Returning to main menu...")
             return
         else:
             print("Invalid input! Please enter 1 or 2.")
+
+# Displays all ticket categories 
+def show_ticketcategories():
+    print("Available Ticket Categories:")
+
+    ticketCategory_list = list(categories.values())
+    
+    # displays ticket categories 
+    index = 1
+    for tickets in ticketCategory_list:
+        print(index, tickets.getCategory_title())
+        index += 1
+   
+    # checks user input is a number 
+    # https://www.geeksforgeeks.org/python/input-validation-in-python/
+    while True:
+        try:
+            # Ask user to enter a ticket category 
+            choice = input("Choose a ticket category number:")
+
+            if choice == "":
+                return
+            choice = int(choice)
+            break
+
+        except ValueError:
+            print("invalid input!Please enter a valid number.")
+
+    index = int(choice) - 1
+
+    if index < 0 or index  >= len(ticketCategory_list):
+        print("Invalid Category number.")
+        return
+    
+    chosen_ticketcategory = ticketCategory_list[index]
+
+    show_topups(chosen_ticketcategory)
+
+# displays ticket category topups 
+def show_topups(category):
+    print("Topups for: ", category.getCategory_title())
+    topup_list = category.getTopupTypes()
+
+    index = 1 
+    for topup in topup_list:
+        price = topup.getPriceinPoundsAndPence()
+        print(str(index) + "." + topup.title + "- £" + str(price))
+        index += 1
+    input("press enter to return")
 
 # function to display administrator menu 
 def administrator_menu():
