@@ -48,8 +48,9 @@ Trigger:
 
 Main Flow 
 PostConditions:
-- Ticket purchae is created
+- Ticket purchase is created
 - The purchase is stored in a csv file
+- Ticket purchase confimation message is displayed 
 
 Alternative Flow:
 - Customer enters an Invalid input when selecting a top up option
