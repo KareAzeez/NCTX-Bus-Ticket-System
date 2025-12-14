@@ -44,7 +44,7 @@ Preconditions:
 - The customer has selected a ticket category from the available ticket options
 
 Trigger:
--Customer selects ticket top up option to purchase 
+- Customer selects ticket top up option to purchase 
 
 Main Flow 
 PostConditions:
