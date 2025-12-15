@@ -1,8 +1,11 @@
 import csv 
 from TicketClass import TicketCategory, Topup
 
-# https://www.learnbyexample.org/working-with-timestamps-in-python/
-from datetime import datetime
+# https://realpython.com/python-time-module/
+# Calculates time ticket was purchased 
+from time import time, ctime 
+t = time()
+ctime(t)
 
 # Loads the data from csv file 
 def load_csv():
@@ -135,23 +138,29 @@ def show_topups(category):
 
     index = int(choice) - 1
 
-    if index < 0 or index  >= len(topup_list):
+    if index < 0 or index >= len(topup_list):
         print("Invalid top up number.")
         return
+    
     selected_topup = topup_list[index]
 
     purchase_tickets(category, selected_topup)
 
 # fucntion to purchase tickets
 def purchase_tickets(category, topup):
-    price = topup.getPriceinPoundsAndpence
     print("You selected: ", topup.title)
-    print("Price: £", price )
+    price = topup.getPriceinPoundsAndPence()
+    print("Price: £",price)
 
-    confirmPurchase = input("Would you like to buy this ticket? (Yes/No): ")
+    confirmPurchase = input("Would you like to proceed to buy this ticket? (Yes/No): ")
     if confirmPurchase != "yes":
         print("Purchase cancelled.")
         return 
+    else:
+        print("Purchase successful!")
+        print("Ticket: ", topup.title, topup.description)
+        print("Purchsed at:", ctime(t)) # displays time ticket was purchased 
+        print("Thank you for your purchase. ")
 
 # function to display administrator menu 
 def administrator_menu():
