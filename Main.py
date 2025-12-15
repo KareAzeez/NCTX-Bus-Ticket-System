@@ -1,5 +1,9 @@
 import csv 
 from TicketClass import TicketCategory, Topup
+
+# https://www.learnbyexample.org/working-with-timestamps-in-python/
+from datetime import datetime
+
 # Loads the data from csv file 
 def load_csv():
     filename = "mobileproducts.csv"
@@ -27,8 +31,9 @@ def load_csv():
             ticketCategory_dict[category_id].addTopup(topup_object)
 
     return ticketCategory_dict
-# Loads categories + topup file 
+# Loads ticket categories and  topup from csv 
 categories = load_csv()
+#purchases = []
 
 # Function to display welcome message 
 def welcome_screen():
@@ -39,7 +44,7 @@ def welcome_screen():
     print("3. Exit")
 
     while True:
-        option = input("Enter your choice:")
+        option = input("Enter your user type:")
         if option == "1":
             return "Customer"
         elif option == "2":
@@ -57,7 +62,7 @@ def customer_menu():
     print("2. Exit to Main Menu")
 
     while True:
-        customer = input("Enter your choice:")
+        customer = input("Enter customer menu choice:")
         if customer == "1":
             show_ticketcategories()
             #print("You've selected: Ticket Categories")
@@ -114,7 +119,39 @@ def show_topups(category):
         price = topup.getPriceinPoundsAndPence()
         print(str(index) + "." + topup.title + "- £" + str(price))
         index += 1
-    input("press enter to return")
+    #input("press enter to return ")
+    while True:
+        try:
+            # Ask user to enter a top up number  
+            choice = input("Choose a top up  number:")
+
+            if choice == "":
+                return
+            choice = int(choice)
+            break
+
+        except ValueError:
+            print("invalid input!Please enter a valid number.")
+
+    index = int(choice) - 1
+
+    if index < 0 or index  >= len(topup_list):
+        print("Invalid top up number.")
+        return
+    selected_topup = topup_list[index]
+
+    purchase_tickets(category, selected_topup)
+
+# fucntion to purchase tickets
+def purchase_tickets(category, topup):
+    price = topup.getPriceinPoundsAndpence
+    print("You selected: ", topup.title)
+    print("Price: £", price )
+
+    confirmPurchase = input("Would you like to buy this ticket? (Yes/No): ")
+    if confirmPurchase != "yes":
+        print("Purchase cancelled.")
+        return 
 
 # function to display administrator menu 
 def administrator_menu():
@@ -125,7 +162,7 @@ def administrator_menu():
     print("4. Exit to Main Menu")
 
     while True:
-        admin = input("Enter your choice:")
+        admin = input("Enter admin menu choice:")
         if admin == "1":
             print("You've selected: View ticket prices")
         elif admin == "2":
