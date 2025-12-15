@@ -24,7 +24,7 @@ class Topup:
         self.categoryid = categoryid
         self.title = title 
         self.description = description
-        self.priceinpence = priceinpence 
+        self.priceinpence = int(priceinpence)
         self.passengerclassname = passenegerclassname
     def getPriceinPoundsAndPence(self):
         priceinPounds = self.priceinpence / 100
