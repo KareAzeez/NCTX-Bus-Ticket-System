@@ -36,7 +36,6 @@ def load_csv():
     return ticketCategory_dict
 # Loads ticket categories and  topup from csv 
 categories = load_csv()
-#purchases = []
 
 # Function to display welcome message 
 def welcome_screen():
@@ -154,13 +153,33 @@ def purchase_tickets(category, topup):
 
     confirmPurchase = input("Would you like to proceed to buy this ticket? (Yes/No): ")
     if confirmPurchase != "yes":
-        print("Purchase cancelled.")
+        print("Purchase cancelled")
         return 
     else:
+        save_purchases(category, selected_topup)
         print("Purchase successful!")
         print("Ticket: ", topup.title, topup.description)
         print("Purchsed at:", ctime(t)) # displays time ticket was purchased 
         print("Thank you for your purchase. ")
+
+# https://www.geeksforgeeks.org/python/writing-csv-files-in-python/
+def save_purchases(category, topup):
+# name of the purchase csv file 
+    filename = "ticketpurchases.csv"
+    # data for one purhcase to be written to the CSV file 
+    purchase = [
+        category.getCategory_title(),
+        topup.title,
+        topup.passengerclassname,
+        topup.getPriceinPoundsAndPence(),
+        ctime(t)
+    ]
+    # Write data to the CSV file 
+    with open(filename, 'a', newline = '') as csvfile:
+        csvwriter = csv.writer(csvfile)
+        csvwriter.writerow(purchase)
+    print("Purchase saved!")
+
 
 # function to display administrator menu 
 def administrator_menu():
