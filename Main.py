@@ -156,7 +156,7 @@ def purchase_tickets(category, topup):
         print("Purchase cancelled")
         return 
     else:
-        save_purchases(category, selected_topup)
+        save_purchases(category, topup)
         print("Purchase successful!")
         print("Ticket: ", topup.title, topup.description)
         print("Purchsed at:", ctime(t)) # displays time ticket was purchased 
