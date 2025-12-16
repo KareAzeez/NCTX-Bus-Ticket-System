@@ -1,7 +1,7 @@
 # BusTicketPythonProject
 A user interface to the NCTX bus tickets 
 
-Use Case 1: Welcome Screen, user selects usertype and views tickets 
+Use Case 1: Welcome Screen and user type selection 
 
 Actors:
 - Customer
@@ -18,41 +18,104 @@ Trigger:
 - "Exit"
 
 Main Flow
+- The program displays a welcome message to the user
+- The program displays options: Customer, Administrator, Exit
+- User selects usertype opion
+  
 Postconditions:
 - if "Customer" is selected:
-- Customer is shown Customer Menu
-- Customer is able to view all available ticket categories and topup options. 
+- Customer is shown Customer Menu options 
 - if "Administrator" is selected:
 - Administrator is shown admin menu options
 - if "Exit" is selected
 - The program ends
 
 Alternative Flow:
-- if user selects the "Administrator" option the admin menu options are displayed
 - if the User selects "Exit" the program ends.
 
 
-Use Case 2: Customer purchases a ticket 
+Use Case 2: Customer views available tickets 
+
+Actors:
+- Customer
+
+Preconditions:
+- Ticket data is sucessully loaded from the CSV file
+- User has selected the "Customer" option from the welcome screen
+- Customer can view the customer menu
+
+Trigger:
+-  Customer selects the "View Ticket Categories" option from the customer menu 
+
+Main Flow 
+- The program displays all the available ticket categories
+- Customer can select preferred ticket category number
+- The program proceeds to display the available top up options for selected ticket category
+- Customer is able to view the available ticket category and top up options
+- Customer may return to welcome screen without making any purchase 
+
+Postconditions:
+- Available ticket categories and top up options are displayed to the customer
+- No purchase has been made 
+
+Alternative Flow:
+- Customer entering an invalid input prompts the program to display an error message and asks again
+
+
+Use Case 3: Customer purchases a ticket 
 
 Actors:
 - Customer
 
 Preconditions:
 - The available ticket categories and topup options have been loaded from the CSV file
-- The user has already selected the "Customer" option on the welcome screen
-- The customer has already selected to "View ticket categories" from the customer menu
+- The user has selected the "Customer" option on the welcome screen
+- The customer has selected to "View ticket categories" from the customer menu
 - The customer has selected a ticket category from the available ticket options
+-  The customer has selected a topup option from the available top up options
 
 Trigger:
-- Customer selects ticket top up option to purchase 
+- Customer selects ticket top up option to purchase
+- Customer confirms if they want to purchase selected ticket
 
 Main Flow 
+- The program displays available ticket categories
+- Customer selects a ticket category
+- The program displays available top up options for selected ticket category
+- Customer selects a top up option
+- The program displays the selcted ticket details and proceeds with asking the customer to confirm purchase
+
 PostConditions:
-- Ticket purchase is created
-- The purchase is stored in a csv file
-- Ticket purchase confimation message is displayed 
+- Ticket purchase confimation message is displayed
 
 Alternative Flow:
 - Customer enters an Invalid input when selecting a top up option
 - Customer does not confirm purchase 
 
+
+Use Case 4: Saving ticket purchases 
+
+Actors:
+- Customer
+
+Preconditions:
+- Customer has selected a ticket from the ticket category 
+- The customer has selected a topup option from the available top up options 
+- Customer has confirmed ticket purchase
+
+Trigger:
+- Customer confirms if they want to purchase selected ticket
+
+Main Flow 
+- The program displays the selcted ticket topup title and price
+- The customer confirms the purchase
+- The program confirms if the purchase is successful
+- The program stores the purchase in a CSV file
+  
+PostConditions:
+- The ticket purchase is completed
+- Purchase details are stored in a CSV file
+
+Alternative Flow:
+- Customer inputs "No" to purchase ticket
+- Invalid input is entered when purchasing the ticket
