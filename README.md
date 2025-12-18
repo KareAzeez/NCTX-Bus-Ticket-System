@@ -136,15 +136,15 @@ Trigger:
 Main Flow:
 - The program displays the available ticket categories and their top up options alongside with prices
 - Administrator is able to select a ticket category
-- Administator is able to select a top up option of the selected ticket category
+- Administrator is able to select a top up option of the selected ticket category
 - Administrator enters a new price for selected top up option
 - The program updates the new price
-- Confimation message is displayed
+- Confirmation message is displayed
 
 Postconditions:
 - The selected ticket price is updated
 
 Alternative Flow:
-- Administrator inputs an invlid menu option
+- Administrator inputs an invalid menu option
 - Administrator selects an invalid top up option or ticket category
 - Administrator enters an invalid price 
