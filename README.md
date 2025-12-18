@@ -85,7 +85,7 @@ Main Flow
 - Customer selects a top up option
 - The program displays the selcted ticket details and proceeds with asking the customer to confirm purchase
 
-PostConditions:
+Postconditions:
 - Ticket purchase confimation message is displayed
 
 Alternative Flow:
@@ -112,10 +112,39 @@ Main Flow
 - The program confirms if the purchase is successful
 - The program stores the purchase in a CSV file
   
-PostConditions:
+Postconditions:
 - The ticket purchase is completed
 - Purchase details are stored in a CSV file
 
 Alternative Flow:
 - Customer inputs "No" to purchase ticket
 - Invalid input is entered when purchasing the ticket
+
+Use Case 5: View and modify ticket prices 
+
+Actors:
+- Administrator
+
+Preconditions:
+- Ticket data from the CSV file is loaded 
+- User has selected "Administrator" option from the welcome screen
+- Administrator is able to view the administrator menu
+
+Trigger:
+- Administrator has selected the "change ticket prices" option from the administrator menu
+
+Main Flow:
+- The program displays the available ticket categories and their top up options alongside with prices
+- Administrator is able to select a ticket category
+- Administator is able to select a top up option of the selected ticket category
+- Administrator enters a new price for selected top up option
+- The program updates the new price
+- Confimation message is displayed
+
+Postconditions:
+- The selected ticket price is updated
+
+Alternative Flow:
+- Administrator inputs an invlid menu option
+- Administrator selects an invalid top up option or ticket category
+- Administrator enters an invalid price 
