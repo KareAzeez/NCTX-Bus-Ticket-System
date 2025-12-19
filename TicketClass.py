@@ -1,3 +1,4 @@
+
 class TicketCategory:
     def __init__(self, category_id, category_title, category_description):
         self.category_id = category_id
@@ -18,15 +19,15 @@ class TicketCategory:
                 return topupType
         return None
     
-    class Topup:
-        def __init__(self, categoryid, title, description, priceinpence,passenegerclassname):
-            self.categoryid = categoryid
-            self.title = title 
-            self.description = description
-            self.priceinpence = priceinpence 
-            self.passengerclassname = passenegerclassname
-        def getPriceinPoundsAndPence(self):
-            priceinPounds = self.priceinpence / 100
-            return priceinPounds
-        def adminUpdatePrice(self, price):
-            pass
+class Topup:
+    def __init__(self, categoryid, title, description, priceinpence,passenegerclassname):
+        self.categoryid = categoryid
+        self.title = title 
+        self.description = description
+        self.priceinpence = int(priceinpence)
+        self.passengerclassname = passenegerclassname
+    def getPriceinPoundsAndPence(self):
+        priceinPounds = self.priceinpence / 100
+        return priceinPounds
+    def adminUpdatePrice(self, price):
+        pass
