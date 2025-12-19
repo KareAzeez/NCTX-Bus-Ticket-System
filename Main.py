@@ -35,7 +35,7 @@ def load_csv():
 
     return ticketCategory_dict
 # Loads ticket categories and  topup from csv 
-categories = load_csv()
+ticketcategories = load_csv()
 
 # Function to display welcome message 
 def welcome_screen():
@@ -69,7 +69,6 @@ def customer_menu():
             show_ticketcategories()
             #print("You've selected: Ticket Categories")
         elif customer == "2":
-            print("Returning to main menu...")
             return
         else:
             print("Invalid input! Please enter 1 or 2.")
@@ -78,7 +77,7 @@ def customer_menu():
 def show_ticketcategories():
     print("Available Ticket Categories:")
 
-    ticketCategory_list = list(categories.values())
+    ticketCategory_list = list(ticketcategories.values())
     
     # displays ticket categories 
     index = 1
@@ -112,9 +111,9 @@ def show_ticketcategories():
     show_topups(chosen_ticketcategory)
 
 # displays ticket category topups 
-def show_topups(category):
-    print("Topups for: ", category.getCategory_title())
-    topup_list = category.getTopupTypes()
+def show_topups(chosen_ticketcategory):
+    print("Topups for: ", chosen_ticketcategory.getCategory_title())
+    topup_list = chosen_ticketcategory.getTopupTypes()
 
     index = 1 
     for topup in topup_list:
@@ -143,10 +142,10 @@ def show_topups(category):
     
     selected_topup = topup_list[index]
 
-    purchase_tickets(category, selected_topup)
+    purchase_tickets(chosen_ticketcategory, selected_topup)
 
 # fucntion to purchase tickets
-def purchase_tickets(category, topup):
+def purchase_tickets(chosen_ticketcategory, topup):
     print("You selected: ", topup.title)
     price = topup.getPriceinPoundsAndPence()
     print("Price: £",price)
@@ -156,19 +155,19 @@ def purchase_tickets(category, topup):
         print("Purchase cancelled")
         return 
     else:
-        save_purchases(category, topup)
+        save_purchases(chosen_ticketcategory, topup)
         print("Purchase successful!")
         print("Ticket: ", topup.title, topup.description)
         print("Purchsed at:", ctime(t)) # displays time ticket was purchased 
         print("Thank you for your purchase. ")
 
 # https://www.geeksforgeeks.org/python/writing-csv-files-in-python/
-def save_purchases(category, topup):
+def save_purchases(chosen_ticketcategory, topup):
 # name of the purchase csv file 
     filename = "ticketpurchases.csv"
     # data for one purhcase to be written to the CSV file 
     purchase = [
-        category.getCategory_title(),
+        chosen_ticketcategory.getCategory_title(),
         topup.title,
         topup.passengerclassname,
         topup.getPriceinPoundsAndPence(),
@@ -184,7 +183,7 @@ def save_purchases(category, topup):
 # function to display administrator menu 
 def administrator_menu():
     print("ADMINISTRATOR MENU ")
-    print("1. View ticket prices")
+    print("1. Change ticket prices")
     print("2. View customers ")
     print("3. View purchases ")
     print("4. Exit to Main Menu")
@@ -192,22 +191,48 @@ def administrator_menu():
     while True:
         admin = input("Enter admin menu choice:")
         if admin == "1":
-            print("You've selected: View ticket prices")
+            change_ticketprices()
         elif admin == "2":
             print("You've selceted: View customers")
         elif admin == "3":
             print("You've selected: View purchases")
         elif admin == "4":
-            print("Returning to Main Menu...")
             return
         else:
             print("Invalid input! please enter 1,2,3 or 4")
 
+# Function change ticket prices 
+def change_ticketprices():
+    ticketCategory_list = list(ticketcategories.values())
+    print("Select a ticket category: ")
+    
+    index = 1
+    for tickets in ticketCategory_list:
+        print(index, tickets.getCategory_title())
+        index += 1 
+    while True:
+        try:
+            choice = input("Choose a ticket category number:")
+            if choice == "":
+                return 
+            choice = int(choice)
+            break 
+        except ValueError:
+            print("Invalid input! Please enter a valid number.")
+        index = int(choice) - 1 
+        if index < 0 or index >= len(ticketCategory_list):
+            print("Invalid Category number.")
+            return 
+        chosen_ticketcategory = ticketCategory_list[index]
+        print("You selected:", chosen_ticketcategory.getCategory_title())
+
 # calling the function
-user_type = welcome_screen()
-if user_type == "Customer":
-    customer_menu()
-elif user_type == "Administrator":
-    administrator_menu()
+while True:
+    user_type = welcome_screen()
+
+    if user_type == "Customer":
+        customer_menu()
+    elif user_type == "Administrator":
+        administrator_menu()
 
 #print("The user type you selected is:", user_type)
