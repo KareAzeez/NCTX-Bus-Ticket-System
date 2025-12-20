@@ -145,9 +145,9 @@ def show_topups(chosen_ticketcategory):
     purchase_tickets(chosen_ticketcategory, selected_topup)
 
 # fucntion to purchase tickets
-def purchase_tickets(chosen_ticketcategory, topup):
-    print("You selected: ", topup.title)
-    price = topup.getPriceinPoundsAndPence()
+def purchase_tickets(chosen_ticketcategory, selected_topup):
+    print("You selected: ", selected_topup.title)
+    price = selected_topup.getPriceinPoundsAndPence()
     print("Price: £",price)
 
     confirmPurchase = input("Would you like to proceed to buy this ticket? (Yes/No): ")
@@ -155,9 +155,9 @@ def purchase_tickets(chosen_ticketcategory, topup):
         print("Purchase cancelled")
         return 
     else:
-        save_purchases(chosen_ticketcategory, topup)
+        save_purchases(chosen_ticketcategory, selected_topup)
         print("Purchase successful!")
-        print("Ticket: ", topup.title, topup.description)
+        print("Ticket: ", selected_topup.title, selected_topup.description)
         print("Purchsed at:", ctime(t)) # displays time ticket was purchased 
         print("Thank you for your purchase. ")
 
@@ -191,7 +191,7 @@ def administrator_menu():
     while True:
         admin = input("Enter admin menu choice:")
         if admin == "1":
-            change_ticketprices()
+            show_ticketprices()
         elif admin == "2":
             print("You've selceted: View customers")
         elif admin == "3":
@@ -202,7 +202,7 @@ def administrator_menu():
             print("Invalid input! please enter 1,2,3 or 4")
 
 # Function change ticket prices 
-def change_ticketprices():
+def show_ticketprices():
     ticketCategory_list = list(ticketcategories.values())
     print("Select a ticket category: ")
     
@@ -219,12 +219,60 @@ def change_ticketprices():
             break 
         except ValueError:
             print("Invalid input! Please enter a valid number.")
-        index = int(choice) - 1 
-        if index < 0 or index >= len(ticketCategory_list):
-            print("Invalid Category number.")
-            return 
-        chosen_ticketcategory = ticketCategory_list[index]
-        print("You selected:", chosen_ticketcategory.getCategory_title())
+    index = int(choice) - 1 
+    if index < 0 or index >= len(ticketCategory_list):
+        print("Invalid Category number.")
+        return 
+    chosen_ticketcategory = ticketCategory_list[index]
+    print("You selected:", chosen_ticketcategory.getCategory_title())
+
+    displaytopups_admin(chosen_ticketcategory)
+
+def displaytopups_admin(chosen_ticketcategory):
+    print("Topups for: ", chosen_ticketcategory.getCategory_title())
+    topup_list = chosen_ticketcategory.getTopupTypes()
+
+    index = 1
+    for topup in topup_list:
+        price = topup.getPriceinPoundsAndPence()
+        print(str(index) + "." + topup.title + "-£" + str(price))
+        index += 1
+    
+    while True:
+        try:
+            option = input("Select a top up number:")
+
+            if option == "":
+                return
+            option = int(option)
+            break
+        except ValueError:
+            print("Invalid input please enter a valid number!")
+    index = int(option) - 1 
+
+    if index < 0 or index >= len(topup_list):
+        print("Invalid top up number!")
+        return 
+    chosen_topup = topup_list[index]
+    change_ticketprices(chosen_ticketcategory, chosen_topup)
+
+def change_ticketprices(chosen_ticketcategory, chosen_topup):
+    print("You selected: ", chosen_topup.title)
+    price = chosen_topup.getPriceinPoundsAndPence()
+    print("Current price: £", price)
+
+    while True:
+        try:
+            new_price = input("Enter a new price:")
+            new_price = float(new_price)
+            break
+        except ValueError:
+            print("Invalid input please enter a valid price.")
+    newprice_pence = int(new_price * 100)
+
+    chosen_topup.adminUpdatePrice(newprice_pence)
+    print("Price has been updated!")
+    print("New price is: £", chosen_topup.getPriceinPoundsAndPence())
 
 # calling the function
 while True:
