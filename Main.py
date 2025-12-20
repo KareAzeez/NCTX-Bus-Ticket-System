@@ -85,7 +85,7 @@ def show_ticketcategories():
         print(index, tickets.getCategory_title())
         index += 1
    
-    # checks user input is a number 
+    # checks customer input is a number 
     # https://www.geeksforgeeks.org/python/input-validation-in-python/
     while True:
         try:
@@ -99,15 +99,15 @@ def show_ticketcategories():
 
         except ValueError:
             print("invalid input!Please enter a valid number.")
-
+    # converts user input to list index 
     index = int(choice) - 1
-
+    # Ensures selected index for ticket category exists 
     if index < 0 or index  >= len(ticketCategory_list):
         print("Invalid Category number.")
         return
-    
+    # Stores the selected ticket category 
     chosen_ticketcategory = ticketCategory_list[index]
-
+    # displaying top ups for selected ticket category 
     show_topups(chosen_ticketcategory)
 
 # displays ticket category topups 
@@ -133,7 +133,7 @@ def show_topups(chosen_ticketcategory):
 
         except ValueError:
             print("invalid input!Please enter a valid number.")
-
+# converts user input to list index 
     index = int(choice) - 1
 
     if index < 0 or index >= len(topup_list):
@@ -149,7 +149,7 @@ def purchase_tickets(chosen_ticketcategory, selected_topup):
     print("You selected: ", selected_topup.title)
     price = selected_topup.getPriceinPoundsAndPence()
     print("Price: £",price)
-
+    # user input to confirm purchase 
     confirmPurchase = input("Would you like to proceed to buy this ticket? (Yes/No): ")
     if confirmPurchase != "yes":
         print("Purchase cancelled")
@@ -201,15 +201,18 @@ def administrator_menu():
         else:
             print("Invalid input! please enter 1,2,3 or 4")
 
-# Function change ticket prices 
+# Function to show available ticket categories 
 def show_ticketprices():
     ticketCategory_list = list(ticketcategories.values())
     print("Select a ticket category: ")
     
+    # displays all ticket categories 
     index = 1
     for tickets in ticketCategory_list:
         print(index, tickets.getCategory_title())
         index += 1 
+    
+    # checks administrator input is a number 
     while True:
         try:
             choice = input("Choose a ticket category number:")
@@ -219,19 +222,27 @@ def show_ticketprices():
             break 
         except ValueError:
             print("Invalid input! Please enter a valid number.")
+    # converts user input to list index 
     index = int(choice) - 1 
+
+    # Ensures selected index for ticket category exists 
     if index < 0 or index >= len(ticketCategory_list):
         print("Invalid Category number.")
         return 
+    
+    # stores selected ticket category 
     chosen_ticketcategory = ticketCategory_list[index]
     print("You selected:", chosen_ticketcategory.getCategory_title())
 
+    # displaying top ups for selected ticket category 
     displaytopups_admin(chosen_ticketcategory)
 
+# function to display top up options of elected ticket category 
 def displaytopups_admin(chosen_ticketcategory):
     print("Topups for: ", chosen_ticketcategory.getCategory_title())
     topup_list = chosen_ticketcategory.getTopupTypes()
 
+# displays the available top ups and their prices 
     index = 1
     for topup in topup_list:
         price = topup.getPriceinPoundsAndPence()
@@ -256,21 +267,28 @@ def displaytopups_admin(chosen_ticketcategory):
     chosen_topup = topup_list[index]
     change_ticketprices(chosen_ticketcategory, chosen_topup)
 
+# function to change ticket prices 
 def change_ticketprices(chosen_ticketcategory, chosen_topup):
     print("You selected: ", chosen_topup.title)
+    # displays current price of the chosen top up option 
     price = chosen_topup.getPriceinPoundsAndPence()
     print("Current price: £", price)
 
+# Validates new price input 
     while True:
         try:
-            new_price = input("Enter a new price:")
-            new_price = float(new_price)
-            break
+            new_price = float(input("Enter a new price:")) # enter price in pounds 
+            if new_price <= 0:
+                print("Invalid price")
+            else:
+                break
         except ValueError:
             print("Invalid input please enter a valid price.")
+    # converts pounds to pence 
     newprice_pence = int(new_price * 100)
-
+    # updates the top up price
     chosen_topup.adminUpdatePrice(newprice_pence)
+
     print("Price has been updated!")
     print("New price is: £", chosen_topup.getPriceinPoundsAndPence())
 
