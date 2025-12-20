@@ -147,4 +147,29 @@ Postconditions:
 Alternative Flow:
 - Administrator inputs an invalid menu option
 - Administrator selects an invalid top up option or ticket category
-- Administrator enters an invalid price 
+- Administrator enters an invalid price
+
+Use Case 6: View list of customers
+
+Actors:
+- Administator
+
+Preconditions:
+- Ticket data from the csv file has been loaded
+- Purchase data from csv file has been loaded
+- User has selected "Administrator" option from the welcome screen
+
+Trigger:
+- Administrator has selected "View customers" option from the administrator menu
+
+Main Flow:
+- Administrator selects "View customers" option from the administrator menu
+- The program collects customer data from the purchase csv file
+- The program displays a list of customers to the administrator
+
+Postconditions:
+- List of customers is displayed to the administrator
+
+Alternative Flow:
+- Administrator inputs an invalid menu option
+- There is no customer data to collect from the csv file 
