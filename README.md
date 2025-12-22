@@ -168,10 +168,11 @@ Main Flow:
 - The program displays a list of customers to the administrator
 
 Postconditions:
--
+- List of customers is displayed to the administrator
 
 Alternative Flow:
-- 
+- Administrator inputs an invalid menu option
+- There is no customer data to collect from the csv file
 
 Use Case 7: View customer purchases
 
@@ -191,6 +192,9 @@ Main Flow:
 - The program displays the list of purchases from the purchase csv file
 - The program displays each purchase showing its ticket details
 
+Postconditions:
+- List of ticket purchases is displayed to the administrator
 
+Alternative Flow:
 - Administrator inputs an invalid menu option
-- There is no customer data to collect from the csv file 
+- No ticket has been purchased 
