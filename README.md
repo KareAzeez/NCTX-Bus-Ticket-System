@@ -168,8 +168,29 @@ Main Flow:
 - The program displays a list of customers to the administrator
 
 Postconditions:
-- List of customers is displayed to the administrator
+-
 
 Alternative Flow:
+- 
+
+Use Case 7: View customer purchases
+
+Actors:
+- Administrator
+
+Preconditions:
+- Ticket data from the csv file has been loaded
+- Purchase data from csv file has been loaded
+- User has selected "Administraor" option from the welcome screen
+
+Trigger:
+- Administrator has selected "View purchases" option from the administartor menu
+
+Main Flow:
+- Administrator selects "View purchases" option from the administrator menu
+- The program displays the list of purchases from the purchase csv file
+- The program displays each purchase showing its ticket details
+
+
 - Administrator inputs an invalid menu option
 - There is no customer data to collect from the csv file 
