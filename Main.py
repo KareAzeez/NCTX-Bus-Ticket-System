@@ -296,22 +296,15 @@ def view_customers():
     customerType = []
 
     # https://www.geeksforgeeks.org/pandas/reading-csv-files-in-python/
-    # https://realpython.com/python-csv/
     # https://www.geeksforgeeks.org/python/why-am-i-getting-a-filenotfounderror-in-python/
     try:
-        with open('ticketpurchases.csv', mode = 'r') as csv_file:
-            csv_reader = csv.DictReader(csv_file)
-            line_count = 0 
-            for row in csv_reader:
-                if line_count == 0:
-                    print("Reading data")
-                    line_count += 1
-
+        with open('ticketpurchases.csv', mode = 'r') as file:
+            csvFile = csv.reader(file)
+            for line in csvFile:
                 # passenger class column in csv file
-                passengerType = row['topupPassengerclassname']
+                passengerType = line[2]
                 if passengerType not in customerType:
                     customerType.append(passengerType)
-                line_count  += 1 
             if customerType == 0:
                 print("No customers found.")
             else:
@@ -319,7 +312,7 @@ def view_customers():
                 for customer in customerType:
                     print("-", customer)
     except FileNotFoundError:
-        print("No purchase data found.")
+        print("No purchase data found. ")
                 
 
 
