@@ -193,7 +193,7 @@ def administrator_menu():
         if admin == "1":
             show_ticketprices()
         elif admin == "2":
-            print("You've selceted: View customers")
+            view_customers()
         elif admin == "3":
             print("You've selected: View purchases")
         elif admin == "4":
@@ -291,6 +291,31 @@ def change_ticketprices(chosen_ticketcategory, chosen_topup):
 
     print("Price has been updated!")
     print("New price is: £", chosen_topup.getPriceinPoundsAndPence())
+
+def view_customers():
+    customerType = []
+
+    # https://www.geeksforgeeks.org/pandas/reading-csv-files-in-python/
+    # https://www.geeksforgeeks.org/python/why-am-i-getting-a-filenotfounderror-in-python/
+    try:
+        with open('ticketpurchases.csv', mode = 'r') as file:
+            csvFile = csv.reader(file)
+            for line in csvFile:
+                # passenger class column in csv file
+                passengerType = line[2]
+                if passengerType not in customerType:
+                    customerType.append(passengerType)
+            if customerType == 0:
+                print("No customers found.")
+            else:
+                print("Customers: ")
+                for customer in customerType:
+                    print("-", customer)
+    except FileNotFoundError:
+        print("No purchase data found. ")
+                
+
+
 
 # calling the function
 while True:
