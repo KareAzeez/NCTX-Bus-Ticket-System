@@ -296,7 +296,22 @@ def view_customers():
     customerType = []
 
     # https://www.geeksforgeeks.org/pandas/reading-csv-files-in-python/
-
+    # https://stackoverflow.com/questions/3387191/python-csv-without-header
+    # https://www.geeksforgeeks.org/python/why-am-i-getting-a-filenotfounderror-in-python/
+    with open("ticketpurchases.csv", mode = "r") as file:
+        csvFile = csv.reader(file)
+        for row in csvFile:
+            if len(row) >= 3:
+                # passenger class column in csv file
+                passengerType = row[2]
+                if passengerType not in customerType:
+                    customerType.append(passengerType)
+    if customerType == 0:
+        print("No customers found.")
+    else:
+        print("Customers: ")
+        for customer in customerType:
+            print("-", customer)
 
 def view_purchases():
         with open("ticketpurchases.csv", mode = "r") as file:
@@ -305,24 +320,28 @@ def view_purchases():
             print("View purchased tickets below")
             print("Purchased tickets: ")
             for row in csvFile:
-                found = True
-                category = row[0]
-                topUp = row[1]
-                passengerType = row[2]
-                price = row[3]
-                time = row[4]
+                if len(row) >= 5:
+                    found = True
+                    category = row[0]
+                    topUp = row[1]
+                    passengerType = row[2]
+                    price = row[3]
+                    time = row[4]
                 
-                print("Category:", category)
-                print("Top up:", topUp)
-                print("Passenger Type:", passengerType)
-                print("Price:", price)
-                print("Time", time)
-            if not found:
-                print("No purchases found.")
+                    print("Category:", category)
+                    print("Passenger Type:", passengerType)
+                    print("Price:", price)
+                    print("Time", time)
+                if not found:
+                    print("No purchases found.")
             
+# calling the function
+while True:
+    user_type = welcome_screen()
 
-                
-
-
+    if user_type == "Customer":
+        customer_menu()
+    elif user_type == "Administrator":
+        administrator_menu()
 
 #print("The user type you selected is:", user_type)
