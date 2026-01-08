@@ -30,4 +30,4 @@ class Topup:
         priceinPounds = self.priceinpence / 100
         return priceinPounds
     def adminUpdatePrice(self, price):
-        pass
+        self.priceinpence = int(price)
