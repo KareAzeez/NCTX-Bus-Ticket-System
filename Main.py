@@ -203,8 +203,9 @@ def administrator_menu():
 
 # Function to show available ticket categories 
 def show_ticketprices():
-    ticketCategory_list = list(ticketcategories.values())
     print("Select a ticket category: ")
+    ticketCategory_list = list(ticketcategories.values())
+    
     
     # displays all ticket categories 
     index = 1
@@ -306,7 +307,7 @@ def view_customers():
                 passengerType = row[2]
                 if passengerType not in customerType:
                     customerType.append(passengerType)
-    if customerType == 0:
+    if len(customerType) == 0:
         print("No customers found.")
     else:
         print("Customers: ")
@@ -329,11 +330,12 @@ def view_purchases():
                     time = row[4]
                 
                     print("Category:", category)
+                    print("topUp:", topUp)
                     print("Passenger Type:", passengerType)
                     print("Price:", price)
                     print("Time", time)
-                if not found:
-                    print("No purchases found.")
+            if not found:
+                print("No purchases found.")
             
 # calling the function
 while True:
