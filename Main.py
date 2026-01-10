@@ -120,7 +120,8 @@ def show_topups(chosen_ticketcategory):
         price = topup.getPriceinPoundsAndPence()
         print(str(index) + "." + topup.title + "- £" + str(price))
         index += 1
-    #input("press enter to return ")
+
+    #validating user input 
     while True:
         try:
             # Ask user to enter a top up number  
@@ -133,6 +134,7 @@ def show_topups(chosen_ticketcategory):
 
         except ValueError:
             print("invalid input!Please enter a valid number.")
+            
 # converts user input to list index 
     index = int(choice) - 1
 
