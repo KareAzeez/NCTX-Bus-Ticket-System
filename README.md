@@ -197,4 +197,12 @@ Postconditions:
 
 Alternative Flow:
 - Administrator inputs an invalid menu option
-- No ticket has been purchased 
+- No ticket has been purchased
+
+<img width="1310" height="316" alt="image" src="https://github.com/user-attachments/assets/b0ca552b-01cd-43e8-8b1c-a993e326fa6f" />
+
+
+
+
+
+
